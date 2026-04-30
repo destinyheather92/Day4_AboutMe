@@ -3,174 +3,625 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Destiny Mills | About Me</title>
+<title>Destiny Mills</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Questrial&family=Inter:wght@400;600;700;800&display=swap');
+
+:root {
+  --black: #080806;
+  --cream: #f2dfbf;
+  --cream-light: #fff3dd;
+  --gold: #d5ad62;
+  --gold-soft: #f0cd8a;
+  --ink: #17130d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  font-family: 'Century Gothic', sans-serif;
-  background: linear-gradient(black, #1a1a1a);
-  color: white;
+  min-height: 100vh;
+  font-family: "century gothic";
+  background: #f7f4ef;
+  color: var(--ink);
+  display: flex;
+  justify-content: center;
+  padding: 42px 16px;
 }
 
-/* Glitter effect */
-body::before {
-  content: "";
-  position: fixed;
+.resume {
+  width: min(100%, 840px);
+  overflow: hidden;
+  border-radius: 38px;
+  background: var(--cream);
+  box-shadow: 0 28px 70px rgba(36, 25, 8, 0.22);
+  position: relative;
+}
+
+.hero {
+  min-height: 318px;
+  padding: 32px 44px 28px;
+  color: white;
+  background:
+    radial-gradient(circle at 92% 12%, rgba(216, 171, 84, 0.32), transparent 29%),
+    linear-gradient(115deg, #050503 0%, #11100c 46%, #050503 100%);
+  background-size: auto, 100%;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 34px;
+  position: relative;
+}
+
+.portrait-wrap {
+  align-self: center;
+  justify-self: center;
+  width: 210px;
+  aspect-ratio: 1;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  padding: 7px;
+  position: relative;
+  z-index: 1;
+}
+
+.portrait {
   width: 100%;
   height: 100%;
-  background-image: radial-gradient(#d4af37 1px, transparent 1px);
-  background-size: 30px 30px;
-  opacity: 0.15;
-  z-index: -1;
+  object-fit: cover;
+  border-radius: 50%;
+  filter: sepia(0.08) contrast(1.04);
 }
 
-/* Header */
-header {
-  text-align: center;
-  padding: 50px 20px;
-}
-
-header h1 {
-  font-size: 3rem;
-  color: #f5e6c8;
-}
-
-header p {
-  font-size: 1.2rem;
-  color: #d4af37;
-}
-
-/* Section styling */
-section {
-  background: #f5e6c8;
-  color: black;
-  margin: 20px;
-  padding: 25px;
-  border-radius: 20px;
-}
-
-/* Titles */
-h2 {
-  color: #111;
-  border-bottom: 2px solid #d4af37;
-  padding-bottom: 5px;
-}
-
-/* Skills */
-.skills span {
-  display: inline-block;
-  background: black;
-  color: #f5e6c8;
-  padding: 8px 12px;
-  margin: 5px;
-  border-radius: 15px;
-  font-size: 0.9rem;
-}
-
-/* Layout */
-.container {
-  max-width: 1000px;
-  margin: auto;
-}
-
-/* Footer */
-footer {
-  text-align: center;
-  padding: 20px;
-  color: #d4af37;
-}
-
-/* Sunflower accent */
 .sunflower {
-  font-size: 2rem;
+  position: absolute;
+  z-index: 2;
+  width: 88px;
+  height: auto;
+  filter: drop-shadow(0 6px 9px rgba(0, 0, 0, 0.45));
+}
+
+.sun-top {
+  left: -28px;
+  top: -24px;
+  transform: rotate(-18deg);
+}
+
+.sun-mid {
+  right: -21px;
+  bottom: 17px;
+  width: 78px;
+  transform: rotate(12deg);
+}
+
+.hero-copy {
+  align-self: center;
+  position: relative;
+  z-index: 1;
+}
+
+.intro {
+  margin: 0;
+  color: #f8f4ed;
+  font-size: clamp(2rem, 5vw, 2.55rem);
+  letter-spacing: 0;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.name {
+  margin: 4px 0 9px;
+  color: var(--gold-soft);
+  font-family: "Questrial", sans-serif;
+  font-size: clamp(4rem, 11vw, 5.6rem);
+  font-weight: 400;
+  letter-spacing: 12px;
+  line-height: 0.95;
+}
+
+.heart {
+  color: var(--gold-soft);
+  font-size: 15px;
+  margin-bottom: 13px;
+}
+
+.role {
+  margin: 0;
+  color: #eee4d7;
+  font-size: 0.96rem;
+  letter-spacing: 5px;
+  line-height: 1.65;
+  text-transform: uppercase;
+}
+
+.tag {
+  display: inline-block;
+  margin-top: 17px;
+  padding: 9px 26px;
+  border-radius: 7px;
+  background: var(--cream);
+  color: #17110a;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 235px 1fr;
+  gap: 22px;
+  padding: 0 26px 24px;
+  background:
+    radial-gradient(circle at 4% 92%, rgba(185, 148, 79, 0.23), transparent 18%),
+    linear-gradient(90deg, #f9ead0, #f1debd);
+  background-size: auto, 100%;
+}
+
+.about-card {
+  margin-top: -12px;
+  padding: 24px 24px 20px;
+  border-radius: 9px;
+  background: linear-gradient(180deg, #11110f, #050504);
+  color: white;
+  box-shadow: 0 10px 20px rgba(20, 12, 3, 0.25);
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-family: "Questrial", sans-serif;
+  color: var(--gold);
+  font-size: 1.18rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.divider-title {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+}
+
+.divider-title::after {
+  content: "";
+  height: 1px;
+  background: rgba(23, 19, 13, 0.35);
+}
+
+.divider-title span {
+  color: var(--ink);
+}
+
+.about-card p,
+.item p,
+.education-card p,
+.focus-list {
+  margin: 0;
+  line-height: 1.55;
+  font-size: 0.84rem;
+}
+
+.about-card p + p {
+  margin-top: 18px;
+}
+
+.script-note {
+  display: block;
+  margin-top: 19px;
+  color: var(--gold-soft);
+  font-family: "Questrial", cursive;
+  font-size: 1.18rem;
+  line-height: 1.2;
+  transform: rotate(-4deg);
+}
+
+.tiny-heart {
+  display: block;
+  color: var(--gold-soft);
+  text-align: right;
+  font-size: 1.2rem;
+}
+
+.skills {
+  padding: 20px 9px 0 16px;
+}
+
+.skill-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-pills span {
+  min-width: 62px;
+  padding: 7px 11px;
+  border-radius: 999px;
+  background: #080806;
+  color: white;
+  text-align: center;
+  font-size: 0.72rem;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.side-section {
+  padding: 20px 9px 0 16px;
+}
+
+.side-list {
+  margin: 0;
+  padding-left: 17px;
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.main-column {
+  padding-top: 18px;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 45px 1fr;
+  gap: 14px;
+  align-items: start;
+  margin: 15px 0 17px;
+}
+
+.icon {
+  width: 42px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--black);
+  color: var(--gold);
+  border: 1px solid rgba(213, 173, 98, 0.42);
+  font-weight: 800;
+  font-size: 0.82rem;
+}
+
+.item h3 {
+  margin: 0 0 4px;
+  color: #090703;
+  font-size: 0.84rem;
+  text-transform: uppercase;
+}
+
+.project-list,
+.experience-list {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0 18px;
+}
+
+.project-card,
+.experience-card {
+  padding: 13px 15px;
+  border-radius: 8px;
+  background: rgba(255, 249, 238, 0.58);
+  border: 1px solid rgba(23, 19, 13, 0.12);
+}
+
+.project-card h3,
+.experience-card h3 {
+  margin: 0 0 4px;
+  color: #090703;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+}
+
+.project-card p,
+.experience-card p {
+  margin: 0;
+  line-height: 1.5;
+  font-size: 0.78rem;
+}
+
+.experience-card em {
+  display: block;
+  margin-bottom: 5px;
+  color: #6d5631;
+  font-size: 0.72rem;
+  font-style: normal;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.education-card {
+  margin-top: 12px;
+  padding: 18px 20px;
+  border-radius: 8px;
+  background: var(--black);
+  color: white;
+  display: grid;
+  grid-template-columns: 1fr 116px;
+  gap: 18px;
+  position: relative;
+  overflow: hidden;
+}
+
+.education-card h3 {
+  margin: 0 0 4px;
+  color: white;
+  font-size: 0.92rem;
+}
+
+.education-card em {
+  display: block;
+  margin-bottom: 3px;
+  color: #e7d2ac;
+  font-size: 0.75rem;
+}
+
+.focus-title {
+  margin: 17px 0 8px;
+  color: var(--gold);
+  font-family: "Questrial", sans-serif;
+  font-size: 1rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.focus-list {
+  padding-left: 17px;
+}
+
+.edu-sunflower {
+  align-self: end;
+  width: 116px;
+  margin-bottom: -2px;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.55));
+}
+
+.contact-bar {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1.4fr;
+  gap: 14px;
+  align-items: center;
+  padding: 11px 24px 14px;
+  background: #080806;
+  color: #dcc9a8;
+  font-size: 0.76rem;
+}
+
+.contact-bar span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.contact-bar span + span {
+  border-left: 1px solid rgba(213, 173, 98, 0.42);
+}
+
+@media (max-width: 680px) {
+  body {
+    padding: 0;
+    background: var(--cream);
+  }
+
+  .resume {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 28px 22px 36px;
+  }
+
+  .portrait-wrap {
+    width: 190px;
+  }
+
+  .content {
+    grid-template-columns: 1fr;
+    padding: 0 18px 22px;
+  }
+
+  .about-card {
+    margin-top: -18px;
+  }
+
+  .skills {
+    padding: 18px 0 0;
+  }
+
+  .side-section {
+    padding: 18px 0 0;
+  }
+
+  .education-card,
+  .contact-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .edu-sunflower {
+    justify-self: center;
+  }
+
+  .contact-bar span + span {
+    border-left: 0;
+  }
+
+  #filler{
+       width:850px;
+  }
 }
 </style>
 </head>
 
 <body>
+  <main class="resume" aria-label="Destiny Mills portfolio resume">
+    <section class="hero">
+      <div class="portrait-wrap">
+        <img class="portrait" src="unnamed.jpg" alt="Portrait of Destiny Mills">
+        <img class="sunflower sun-top" src="sunflower.png" alt="">
+        <img class="sunflower sun-mid" src="sunflower.png" alt="">
+      </div>
 
-<header>
-  <div class="sunflower">🌻</div>
-  <h1>Hi, I’m Destiny Mills</h1>
-  <p>Full Stack Developer | AI Builder in Progress</p>
-</header>
+      <div class="hero-copy">
+        <p class="intro">Hi, I’m</p>
+        <h1 class="name">Destiny</h1>
+        <div class="heart">♥</div>
+        <p class="role">AI Builder &<br>Full Stack Developer</p>
+        <div class="tag">Creative. Determined. Purpose Driven.</div>
+      </div>
+    </section>
 
-<div class="container">
+    <section class="content">
+      <div class="left-column">
+        <article class="about-card">
+          <h2>About Me</h2>
+          <p>
+            I’m a Full Stack Developer and emerging AI builder focused on creating
+            practical, user-centered applications that improve workflows, organize
+            information, and make everyday tasks easier to manage.
+          </p>
+          <p>
+            I bring a strong foundation in software development, legal research,
+            technical instruction, and administrative systems, giving me a detail-oriented
+            approach to building tools that are thoughtful, reliable, and easy to use.
+          </p>
+          <span class="script-note">Let’s build something amazing together.</span>
+          <span class="tiny-heart">♡</span>
+        </article>
 
-<section>
-  <h2>About Me</h2>
-  <p>
-    I’m a Full Stack Software Developer with hands-on experience building scalable web applications using the MERN stack.
-    I’m passionate about creating solutions that improve workflows, automate processes, and make data easier to understand.
-  </p>
-  <p>
-    With a background in technical instruction and legal research, I bring strong analytical thinking, attention to detail,
-    and clear communication to every project. I’m constantly learning, building, and growing as I transition deeper into tech.
-  </p>
-</section>
+        <section class="skills" aria-labelledby="skills-title">
+          <h2 id="skills-title">Skills</h2>
+          <div class="skill-pills">
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+            <span>React</span>
+            <span>Node.js</span>
+            <span>Express</span>
+            <span>MongoDB</span>
+            <span>Redux</span>
+            <span>REST APIs</span>
+            <span>Next.js</span>
+            <span>Socket.io</span>
+            <span>Git</span>
+          </div>
+        </section>
 
-<section>
-  <h2>What I Do</h2>
-  <ul>
-    <li>Build full-stack web applications using React, Node.js, and MongoDB</li>
-    <li>Design and implement RESTful APIs and secure authentication systems</li>
-    <li>Create dynamic dashboards and automate reporting systems</li>
-    <li>Focus on performance, clean UI, and real-world usability</li>
-  </ul>
-</section>
+        <section class="side-section" aria-labelledby="strengths-title">
+          <h2 id="strengths-title">Strengths</h2>
+          <ul class="side-list">
+            <li>Analytical problem solving</li>
+            <li>Clear technical communication</li>
+            <li>Workflow improvement</li>
+            <li>Research and documentation</li>
+            <li>Detail-focused execution</li>
+          </ul>
+        </section>
+        <img height="300px" style="margin-top: 10px;"class="" id="filler"src="sunflower.png" alt="">
+      </div>
 
-<section>
-  <h2>Projects</h2>
-  <p><strong>QC&D ProTracker</strong><br>
-  Full-stack app for construction workflow management. Built APIs, authentication, and automated reporting dashboards.</p>
+      <div class="main-column">
+        <h2 class="divider-title"><span>What I Do</span></h2>
 
-  <p><strong>Wordsearch Game</strong><br>
-  Developed puzzle generation using a backtracking algorithm with authentication and persistent storage.</p>
-</section>
+        <div class="item">
+          <div class="icon">&lt;/&gt;</div>
+          <div>
+            <h3>Full Stack Development</h3>
+            <p>Developing responsive MERN stack applications with clean interfaces, reusable components, and practical user flows.</p>
+          </div>
+        </div>
 
-<section>
-  <h2>Skills</h2>
-  <div class="skills">
-    <span>JavaScript</span>
-    <span>HTML</span>
-    <span>CSS</span>
-    <span>React</span>
-    <span>Next.js</span>
-    <span>Redux</span>
-    <span>Node.js</span>
-    <span>Express</span>
-    <span>MongoDB</span>
-    <span>Git</span>
-    <span>REST APIs</span>
-    <span>Socket.io</span>
-  </div>
-</section>
+        <div class="item">
+          <div class="icon">AI</div>
+          <div>
+            <h3>AI & Automation</h3>
+            <p>Exploring AI-assisted tools, automation, and reporting systems that reduce manual work and support better decisions.</p>
+          </div>
+        </div>
 
-<section>
-  <h2>Experience</h2>
-  <p><strong>Teaching Assistant – Software Development</strong><br>
-  Supported full-stack curriculum delivery and mentored students.</p>
+        <div class="item">
+          <div class="icon">API</div>
+          <div>
+            <h3>Backend Systems</h3>
+            <p>Designing REST APIs, authentication flows, dashboards, database models, and backend logic for real-world applications.</p>
+          </div>
+        </div>
 
-  <p><strong>Legal Assistant</strong><br>
-  Conducted legal research and improved document workflows.</p>
+        <div class="item">
+          <div class="icon">↗</div>
+          <div>
+            <h3>Continuous Growth</h3>
+            <p>Bringing curiosity, discipline, and a growth mindset to every project, with a focus on learning through building.</p>
+          </div>
+        </div>
 
-  <p><strong>Warden’s Assistant</strong><br>
-  Managed communications and improved database systems.</p>
-</section>
+        <h2 class="divider-title"><span>Featured Projects</span></h2>
 
-<section>
-  <h2>Education</h2>
-  <p>B.S. Computer Science (In Progress) – Claflin University</p>
-  <p>Full-Stack Web Developer Certificate – Persevere</p>
-  <p>Paralegal Certificate – Blackstone Career Institute</p>
-</section>
+        <div class="project-list">
+          <article class="project-card">
+            <h3>QC&D ProTracker</h3>
+            <p>Full-stack construction workflow system with dashboards, authentication, API routes, and automated reporting to support project tracking and operational visibility.</p>
+          </article>
 
-</div>
+          <article class="project-card">
+            <h3>Wordsearch Game</h3>
+            <p>Custom puzzle generator using a backtracking algorithm, user authentication, and persistent storage for saved game data and repeatable gameplay.</p>
+          </article>
+        </div>
 
-<footer>
-  <p>🌻 destinyheather92 | Built with purpose</p>
-</footer>
+        <h2 class="divider-title"><span>Experience</span></h2>
 
+        <div class="experience-list">
+          <article class="experience-card">
+            <h3>Teaching Assistant</h3>
+            <em>Software Development</em>
+            <p>Supported full-stack curriculum delivery, helped students debug projects, explained core programming concepts, and encouraged clean, thoughtful development practices.</p>
+          </article>
+
+          <article class="experience-card">
+            <h3>Legal Assistant</h3>
+            <em>Research & Documentation</em>
+            <p>Conducted legal research, organized case materials, reviewed documentation, and strengthened detail management skills that now support precise technical work.</p>
+          </article>
+
+          <article class="experience-card">
+            <h3>Administrative Support</h3>
+            <em>Systems & Communication</em>
+            <p>Managed communications, maintained records, and contributed to database and workflow improvements in a structured professional environment.</p>
+          </article>
+        </div>
+
+        <h2 class="divider-title"><span>Education</span></h2>
+        
+        <article class="education-card">
+          <div>
+            <h3>B.S. Computer Science</h3>
+            <em>Claflin University</em>
+            <p>In Progress</p>
+            <p>Full-Stack Web Developer Certificate - Persevere</p>
+            <p>Paralegal Certificate - Blackstone Career Institute</p>
+            <div class="focus-title">Focus Areas</div>
+            <ul class="focus-list">
+              <li>Full Stack Development</li>
+              <li>AI & Machine Learning</li>
+              <li>Database Management</li>
+              <li>Cloud Computing</li>
+            </ul>
+          </div>
+          <img class="edu-sunflower" src="sunflower.png" alt="">
+        </article>
+      </div>
+    </section>
+
+    <footer class="contact-bar">
+      <span>✉ dhmills292@example.com</span>
+      <span>⌖ Columbia, SC </span>
+      <span>github.com/destinyheather92</span>
+    </footer>
+  </main>
 </body>
 </html>
